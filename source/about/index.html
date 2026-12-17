@@ -58,7 +58,8 @@ body {
   font-size: 16px;
   line-height: 1.72;
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  line-break: strict;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent); text-decoration: none; }
@@ -145,6 +146,20 @@ section > .proj-group:first-of-type { margin-top: 0; }
 .pd dd { margin: 0; }
 .pd dd p { margin: 0; color: var(--body); font-size: 15px; }
 .pd .bullets { margin: 0; padding-left: 18px; }
+/* 한 프로젝트 안의 세부 사례 */
+.cases { margin-top: 18px; }
+.case { padding-left: 14px; border-left: 2px solid var(--line); }
+.case + .case { margin-top: 24px; }
+.case h5 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; }
+.case-meta { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+.case-period { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.case-tech { display: block; margin: 1px 0 4px; font-size: 13.5px; color: var(--body); }
+
+/* 줄바꿈: 낱말을 끊지 않고, 마지막 줄에 한 낱말만 남지 않게 */
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3, h4, h5, .position-title, .case-tech { text-wrap: balance; }
+.period, .sub-period, .tag, code { white-space: nowrap; }
+
 .skills { display: grid; grid-template-columns: 184px 1fr; gap: 10px 24px; margin: 0; }
 .skills dt { text-align: right; font-weight: 600; font-size: 15px; }
 .skills dd { margin: 0; color: var(--body); font-size: 15px; }
@@ -232,6 +247,13 @@ section > .proj-group:first-of-type { margin-top: 0; }
   .bullets ul { font-size: 8.2pt; margin: 0.5pt 0 1pt; }
   .note { font-size: 7.6pt; margin-top: 1pt; }
   .project { break-inside: avoid; }
+  .project--multi { break-inside: auto; }
+  .case { break-inside: avoid; padding-left: 6pt; border-left-width: 0.8pt; }
+  .cases { margin-top: 4pt; }
+  .case + .case { margin-top: 5pt; }
+  .case h5 { font-size: 8.8pt; break-after: avoid; }
+  .case-meta, .case-tech { font-size: 7.6pt; margin: 0; }
+  .project > div > h4, .project > div > .position-title { break-after: avoid; }
   .project + .project { margin-top: 7pt; padding-top: 7pt; }
   .project h4 { font-size: 9.6pt; }
   .project .position-title { margin: 0 0 2pt; }
@@ -405,281 +427,257 @@ section > .proj-group:first-of-type { margin-top: 0; }
   <section>
     <h2 class="section-heading">PROJECT</h2>
 
-    <h3 class="proj-group">그립컴퍼니 · 기업용 라이브커머스 플랫폼</h3>
+    <h3 class="proj-group">그립컴퍼니</h3>
 
-    <div class="project row">
-      <p class="period split-left">2026. 12</p>
-      <div>
-        <h4>CPU 할당 재산정과 ARM 전환으로 운영 서버 비용 절감</h4>
-        <i class="position-title">Karpenter, Graviton, Prometheus, Terraform, ArgoCD</i>
-        <dl class="pd">
-          <dt>개요</dt><dd><p>운영 오픈 후 실제 사용량에 맞춰 앱별 CPU 예약을 다시 잡고 ARM 서버로 전환</p></dd>
-          <dt>역할</dt><dd><p>단독 설계/적용</p></dd>
-          <dt>문제 해결</dt>
-          <dd><ul class="bullets">
-            <li>사용률이 낮은데도 쓰지 않는 CPU 예약 때문에 서버가 더 떠 있던 문제 확인</li>
-            <li>최대 트래픽 시간을 포함한 7일치 운영 지표로 앱별 예약 재산정
-              <ul><li>피크 여유를 남겨 초안(-52%)보다 낮춘 -35%를 4단계로 나눠 적용</li></ul>
-            </li>
-            <li>ARM(Graviton) 전환 전 호환성·성능 검증
-              <ul>
-                <li>netty 네이티브 라이브러리 누락, 이미지 빌드 메모리 초과, 에뮬레이션 웹 빌드 지연(52초 → 353초) 해결</li>
-                <li>기동 시간이 x86(7.9초)과 같은 Graviton3 세대로 한정, 11.4초 걸리는 Graviton2는 제외</li>
-              </ul>
-            </li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd><ul class="bullets">
-            <li class="lead">CPU 예약 35% 축소로 운영 서버 수 감소</li>
-            <li>11개 앱 순차 적용 중 컨테이너 재시작 0건</li>
-          </ul></dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="project row">
-      <p class="period split-left">2026. 12</p>
-      <div>
-        <h4>방송 중 채팅 연결 끊김 원인 분석 및 채팅 기록 조회 재설계</h4>
-        <i class="position-title">API Gateway, WebSocket/STOMP, REST 커서 페이징</i>
-        <dl class="pd">
-          <dt>개요</dt><dd><p>방송 중 재접속 루프로 접속 거부(429)가 대량으로 발생한 장애 분석과 구조 수정</p></dd>
-          <dt>역할</dt><dd><p>대시보드 에러율에서 직접 발견해 원인 분석부터 서버·BFF·웹 수정까지 진행</p></dd>
-          <dt>문제 해결</dt>
-          <dd><ul class="bullets">
-            <li>재접속 시 놓친 채팅 최대 200건을 한 메시지로 보내 64KB 프레임 한도를 넘는 것을 확인
-              <ul><li>게이트웨이가 연결을 끊으면 클라이언트 재시도 간격이 초기화되어 바로 재접속하는 반복 구조</li></ul>
-            </li>
-            <li>프레임 한도를 256KB로 늘리고, 채팅 기록은 REST 커서 페이징으로 받도록 재설계</li>
-            <li>서버, BFF, 웹 2종, API 계약 문서를 함께 수정</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd><ul class="bullets">
-            <li class="lead">장애 발생 4일 만에 운영 배포</li>
-          </ul></dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="project row">
-      <p class="period split-left">2026. 12</p>
-      <div>
-        <h4>재고 변경 이벤트의 전체 재조회 구조 개선</h4>
-        <i class="position-title">Kotlin, Spring Boot, BFF, WebSocket</i>
-        <dl class="pd">
-          <dt>개요</dt><dd><p>읽기 DB 커넥션 풀 포화 원인을 분석하고, 오토스케일 대신 구조를 고치는 쪽으로 방향 전환</p></dd>
-          <dt>역할</dt><dd><p>단독 분석/개발</p></dd>
-          <dt>문제 해결</dt>
-          <dd><ul class="bullets">
-            <li>오토스케일 도입을 검토하다 CPU·요청률 지표가 커넥션 풀 포화를 대변하지 못한다는 것을 지표로 확인</li>
-            <li>재고 이벤트마다 모든 시청자가 상품 목록을 다시 조회해, 부하가 시청자 수에 비례하는 구조 확인</li>
-            <li>BFF에서 방송 단위로 진행 중인 요청 공유, 재고는 이벤트 내용만으로 갱신, 방송별 500ms 병합 발행</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd><ul class="bullets">
-            <li>개발 환경 QA에서 상품 3개 일괄 변경 시 3프레임·재조회 3회 → 1프레임·1회, 재고만 바뀌면 재조회 0회</li>
-          </ul></dd>
-        </dl>
-        <p class="note">개발 환경 검증까지 진행했고 운영 반영 전</p>
-      </div>
-    </div>
-
-    <div class="project row">
-      <p class="period split-left">2026. 11</p>
-      <div>
-        <h4>CI 빌드 전용 노드 분리로 빌드 장애 재발 방지</h4>
-        <i class="position-title">Jenkins, Karpenter, Spot 인스턴스, Gradle</i>
-        <dl class="pd">
-          <dt>개요</dt><dd><p>관리 노드에서 백엔드 빌드 3개와 모니터링이 메모리를 모두 써 노드가 다음 날까지 응답하지 않은 문제의 재발 방지</p></dd>
-          <dt>역할</dt><dd><p>단독 설계/적용</p></dd>
-          <dt>문제 해결</dt>
-          <dd><ul class="bullets">
-            <li>평소 0대로 있다가 빌드 때만 뜨는 빌드 전용 spot 노드 그룹 구성</li>
-            <li>S3 기반 Gradle 읽기 전용 의존성 캐시, 빌드 에이전트 유실 시 재시도 추가</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd><ul class="bullets">
-            <li>세 번째 빌드가 2~8분 기다리던 상황에서 3개 동시 실행 가능</li>
-            <li>노드 0대 상태에서 노드 준비 59초, 빌드 pod 실행까지 73초</li>
-          </ul></dd>
-        </dl>
-        <p class="note">빌드 시간 단축이 목적이 아니며, 전체 빌드 시간은 줄지 않음</p>
-      </div>
-    </div>
-
-    <div class="project row">
-      <p class="period split-left">2026. 10</p>
-      <div>
-        <h4>읽기 전용 트랜잭션이 쓰기 DB로 라우팅되던 버그 수정</h4>
-        <i class="position-title">Spring Boot, Micrometer, JFR</i>
-        <dl class="pd">
-          <dt>개요</dt><dd><p>운영에서 조회 요청 커넥션이 모두 쓰기 DB로 가던 문제를 성능 측정 중 발견해 수정</p></dd>
-          <dt>역할</dt><dd><p>단독 분석/수정</p></dd>
-          <dt>문제 해결</dt>
-          <dd><ul class="bullets">
-            <li>오류가 나지 않아 2026.07부터 드러나지 않았고, 그동안 조회 부하가 쓰기 DB 한 대에 집중</li>
-            <li>JFR로 <code>getConnection</code> 스택을 분석해, 계측 라이브러리가 커넥션 메타데이터를 읽으면서 readOnly 지정 전에 실제 커넥션을 가져오는 원인 확인</li>
-            <li>메타데이터 추출기 교체와 회귀 테스트 추가
-              <ul><li>쓰고 바로 읽는 경로(토큰·권한, 결제 직후 재조회)는 쓰기 DB로 고정</li></ul>
-            </li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd><ul class="bullets">
-            <li class="lead">개발 환경 검증에서 커넥션의 98.7%가 읽기 DB 사용 (1,759 대 23)</li>
-          </ul></dd>
-        </dl>
-        <p class="note">개발 환경 검증 수치이며 운영 배포 후 재측정 기록은 없음</p>
-      </div>
-    </div>
-
-    <div class="project row">
-      <p class="period split-left">2026. 09</p>
-      <div>
-        <h4>셀러 화면 대화 목록·방송 목록 조회 성능 개선</h4>
-        <i class="position-title">Kotlin, JPA/Hibernate, MySQL</i>
-        <dl class="pd">
-          <dt>개요</dt><dd><p>오픈 전 데이터가 많은 계정에서 셀러 화면 목록이 열리지 않던 문제 수정</p></dd>
-          <dt>역할</dt><dd><p>오픈 전 발견해 수정 (기능 최초 작성자는 다른 팀원)</p></dd>
-          <dt>문제 해결</dt>
-          <dd><ul class="bullets">
-            <li>쓰기 트랜잭션 안에서 대화마다 COUNT를 실행해 매번 Hibernate auto-flush가 도는 O(N²) 구조 확인
-              <ul><li>미읽음 수 GROUP BY 1회 집계, 읽기 전용 트랜잭션 복원, keyset 커서 페이징 적용</li></ul>
-            </li>
-            <li>방송마다 실행되던 상관 서브쿼리를 셀러 단위 비상관 <code>IN</code> 서브쿼리로 변경</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd><ul class="bullets">
-            <li class="lead">대화 5,530건 계정의 대화 목록: 서버 처리 125초 → 화면 응답 0.5초 (20건 페이징)</li>
-            <li>방송 574건 계정의 방송 관리 목록: 20초 초과(504) → 11ms</li>
-          </ul></dd>
-        </dl>
-        <p class="note">개발 환경 데이터 기준이며, 125초는 서버 로그, 0.5초는 브라우저에서 측정</p>
-      </div>
-    </div>
-
-    <div class="project row">
-      <p class="period split-left">2026. 09</p>
-      <div>
-        <h4>오픈 전 부하 테스트와 결제 트랜잭션 구조 수정</h4>
-        <i class="position-title">Spring Transaction, Outbox, ArchUnit</i>
-        <dl class="pd">
-          <dt>개요</dt><dd><p>운영 오픈 전 부하 테스트에서 주문 API 커넥션 풀이 고갈되는 문제를 찾아 수정</p></dd>
-          <dt>역할</dt><dd><p>부하 테스트 계획·실행 지시와 구조 수정</p></dd>
-          <dt>문제 해결</dt>
-          <dd><ul class="bullets">
-            <li>outbox 워커가 외부 HTTP 호출 동안 DB 커넥션을 쥐고 있는 것을 확인
-              <ul><li>직접 도입했던 <code>NOT_SUPPORTED</code> 전파 설정이 의도와 달리 커넥션을 붙잡고 있던 것도 원인</li></ul>
-            </li>
-            <li>결제 확정을 트랜잭션 없는 흐름 제어와 짧은 트랜잭션으로 분리, outbox 단계별 트랜잭션 분리</li>
-            <li>같은 패턴을 코드 전체에서 점검해 수정하고, ArchUnit으로 클래스 단위 <code>@Transactional</code> 신규 사용 차단</li>
-          </ul></dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="project row">
-      <p class="period split-left">2026. 03 ~ 12</p>
-      <div>
-        <h4>멀티 테넌트 인증·권한 설계/개발</h4>
-        <i class="position-title">JWT, Redis</i>
-        <dl class="pd">
-          <dt>개요</dt><dd><p>여러 고객사가 한 플랫폼을 쓰는 구조에서 고객사 간 주문·상품 접근을 막는 인증·권한 체계</p></dd>
-          <dt>역할</dt><dd><p>인증 모듈 커밋 162건 중 134건, 조직 권한 22건 전부</p></dd>
-          <dt>주요 업무</dt>
-          <dd><ul class="bullets">
-            <li>JWT 마켓(테넌트) 클레임으로 주문 생성 시 요청·계정·셀러의 마켓 3중 검증</li>
-            <li>Redis 토큰 버전으로 권한 변경 시 기존 토큰 즉시 무효화</li>
-            <li>조직 단위 권한 모델 설계/개발, 로컬 e2e 테스트 32개로 검증</li>
-          </ul></dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="project row">
-      <p class="period split-left">2026. 03 ~ 12</p>
-      <div>
-        <h4>JVM 메모리·연결 안정성 개선 외</h4>
-        <i class="position-title">JFR, Java, Tomcat, OpenTelemetry</i>
-        <dl class="pd">
-          <dt>주요 업무</dt>
-          <dd><ul class="bullets">
-            <li>ID 인코딩 호출당 메모리 할당 590KB → 747B
-              <ul><li>JFR로 BFF 할당의 56%가 몰린 지점을 찾고, 금칙어 560개마다 정규식을 다시 컴파일하던 라이브러리를 자체 코덱으로 교체 (출력 동일성 테스트 추가)</li></ul>
-            </li>
-            <li>keep-alive 시간 불일치로 닫힌 소켓을 재사용하던 연결 오류 수정
-              <ul><li>개발 환경 7일 237건 → 배포 후 관찰 구간(35분, 표본 작음) 0건</li></ul>
-            </li>
-            <li>JDK 25 Compact Object Headers를 서비스 8개에 적용 (로컬 측정 힙 사용량 ZGC -17%, G1 -25%)</li>
-            <li>OpenTelemetry trace, 엔드포인트별 p95/p99 대시보드와 7일 기준선 알림 구성</li>
-            <li>무통장 입금 자동 확인(입금 내역 수집, 매칭, 자동 확정, 긴급 차단 스위치) 구현 주도</li>
-          </ul></dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="project row">
+    <div class="project project--multi row">
       <p class="period split-left">2026. 03 ~</p>
       <div>
-        <h4>명세 중심 개발과 AI 코딩 에이전트 병행</h4>
-        <i class="position-title">AI 코딩 에이전트, MCP, 명세 문서</i>
+        <h4>글로벌 기업용 라이브커머스 플랫폼 신규 구축·운영</h4>
+        <i class="position-title">Kotlin, Spring Boot, JPA/Hibernate, MySQL, Redis, WebSocket, AWS EKS, Karpenter, Terraform, ArgoCD</i>
         <dl class="pd">
-          <dt>개요</dt><dd><p>AI 코딩 에이전트와 함께 개발하면서 백엔드에 한정하지 않고 BFF·웹·문서까지 한 흐름으로 변경</p></dd>
-          <dt>역할</dt><dd><p>문제 제기, 방향, 검증 기준, 머지 판단은 직접 하고 코드 조회·구현은 에이전트와 병행</p></dd>
-          <dt>주요 업무</dt>
-          <dd><ul class="bullets">
-            <li>명세 문서 14개 단독·주 작성 (채팅 실시간 통신 계약 문서 701줄 포함)</li>
-            <li>채팅 기록 재설계처럼 서버·BFF·웹 2종·API 계약 문서를 한 번에 바꾸는 변경 진행</li>
-            <li>Go 기반 MySQL MCP 서버 개발 (풀스캔 차단, 데이터 변경 승인 가드)</li>
-          </ul></dd>
+          <dt>개요</dt><dd><p>미국과 베트남에서 운영되는 기업용 라이브커머스 플랫폼을 개발자 3~4명이 첫 커밋부터 6개월 만에 운영 오픈</p></dd>
+          <dt>역할</dt><dd><p>백엔드 개발과 인프라 등 DevOps (인증·게이트웨이·배포 인프라 중심)</p></dd>
         </dl>
+        <div class="cases">
+          <div class="case">
+            <h5>CPU 할당 재산정과 ARM 전환으로 운영 서버 비용 절감</h5>
+            <p class="case-meta"><span class="case-period">2026. 12</span> · 단독 설계/적용</p>
+            <i class="case-tech">Karpenter, Graviton, Prometheus, Terraform, ArgoCD</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>운영 오픈 후 실제 사용량에 맞춰 앱별 CPU 예약을 다시 잡고 ARM 서버로 전환</p></dd>
+              <dt>문제 해결</dt>
+              <dd><ul class="bullets">
+                <li>사용률이 낮은데도 쓰지 않는 CPU 예약 때문에 서버가 더 떠 있던 문제 확인</li>
+                <li>최대 트래픽 시간을 포함한 7일치 운영 지표로 앱별 예약 재산정
+                  <ul><li>피크 여유를 남겨 초안(-52%)보다 낮춘 -35%를 4단계로 나눠 적용</li></ul>
+                </li>
+                <li>ARM(Graviton) 전환 전 호환성·성능 검증
+                  <ul>
+                    <li>netty 네이티브 라이브러리 누락, 이미지 빌드 메모리 초과, 에뮬레이션 웹 빌드 지연(52초 → 353초) 해결</li>
+                    <li>기동 시간이 x86(7.9초)과 같은 Graviton3 세대로 한정, 11.4초 걸리는 Graviton2는 제외</li>
+                  </ul>
+                </li>
+              </ul></dd>
+              <dt>성과</dt>
+              <dd><ul class="bullets">
+                <li class="lead">CPU 예약 35% 축소로 운영 서버 수 감소</li>
+                <li>11개 앱 순차 적용 중 컨테이너 재시작 0건</li>
+              </ul></dd>
+            </dl>
+          </div>
+          <div class="case">
+            <h5>방송 중 채팅 연결 끊김 원인 분석 및 채팅 기록 조회 재설계</h5>
+            <p class="case-meta"><span class="case-period">2026. 12</span> · 대시보드 에러율에서 직접 발견해 원인 분석부터 서버·BFF·웹 수정까지 진행</p>
+            <i class="case-tech">API Gateway, WebSocket/STOMP, REST 커서 페이징</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>방송 중 재접속 루프로 접속 거부(429)가 대량으로 발생한 장애 분석과 구조 수정</p></dd>
+              <dt>문제 해결</dt>
+              <dd><ul class="bullets">
+                <li>재접속 시 놓친 채팅 최대 200건을 한 메시지로 보내 64KB 프레임 한도를 넘는 것을 확인
+                  <ul><li>게이트웨이가 연결을 끊으면 클라이언트 재시도 간격이 초기화되어 바로 재접속하는 반복 구조</li></ul>
+                </li>
+                <li>프레임 한도를 256KB로 늘리고, 채팅 기록은 REST 커서 페이징으로 받도록 재설계</li>
+                <li>서버, BFF, 웹 2종, API 계약 문서를 함께 수정</li>
+              </ul></dd>
+              <dt>성과</dt>
+              <dd><ul class="bullets">
+                <li class="lead">장애 발생 4일 만에 운영 배포</li>
+              </ul></dd>
+            </dl>
+          </div>
+          <div class="case">
+            <h5>멀티 테넌트 인증·권한 설계/개발</h5>
+            <p class="case-meta"><span class="case-period">2026. 03 ~ 12</span> · 인증 모듈 커밋 162건 중 134건, 조직 권한 22건 전부</p>
+            <i class="case-tech">JWT, Redis</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>여러 고객사가 한 플랫폼을 쓰는 구조에서 고객사 간 주문·상품 접근을 막는 인증·권한 체계</p></dd>
+              <dt>주요 업무</dt>
+              <dd><ul class="bullets">
+                <li>JWT 마켓(테넌트) 클레임으로 주문 생성 시 요청·계정·셀러의 마켓 3중 검증</li>
+                <li>Redis 토큰 버전으로 권한 변경 시 기존 토큰 즉시 무효화</li>
+                <li>조직 단위 권한 모델 설계/개발, 로컬 e2e 테스트 32개로 검증</li>
+              </ul></dd>
+            </dl>
+          </div>
+          <div class="case">
+            <h5>오픈 전 부하 테스트와 결제 트랜잭션 구조 수정</h5>
+            <p class="case-meta"><span class="case-period">2026. 09</span> · 부하 테스트 계획·실행 지시와 구조 수정</p>
+            <i class="case-tech">Spring Transaction, Outbox, ArchUnit</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>운영 오픈 전 부하 테스트에서 주문 API 커넥션 풀이 고갈되는 문제를 찾아 수정</p></dd>
+              <dt>문제 해결</dt>
+              <dd><ul class="bullets">
+                <li>outbox 워커가 외부 HTTP 호출 동안 DB 커넥션을 쥐고 있는 것을 확인
+                  <ul><li>직접 도입했던 <code>NOT_SUPPORTED</code> 전파 설정이 의도와 달리 커넥션을 붙잡고 있던 것도 원인</li></ul>
+                </li>
+                <li>결제 확정을 트랜잭션 없는 흐름 제어와 짧은 트랜잭션으로 분리, outbox 단계별 트랜잭션 분리</li>
+                <li>같은 패턴을 코드 전체에서 점검해 수정하고, ArchUnit으로 클래스 단위 <code>@Transactional</code> 신규 사용 차단</li>
+              </ul></dd>
+            </dl>
+          </div>
+          <div class="case">
+            <h5>읽기 전용 트랜잭션이 쓰기 DB로 라우팅되던 버그 수정</h5>
+            <p class="case-meta"><span class="case-period">2026. 10</span> · 단독 분석/수정</p>
+            <i class="case-tech">Spring Boot, Micrometer, JFR</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>운영에서 조회 요청 커넥션이 모두 쓰기 DB로 가던 문제를 성능 측정 중 발견해 수정</p></dd>
+              <dt>문제 해결</dt>
+              <dd><ul class="bullets">
+                <li>오류가 나지 않아 2026.07부터 드러나지 않았고, 그동안 조회 부하가 쓰기 DB 한 대에 집중</li>
+                <li>JFR로 <code>getConnection</code> 스택을 분석해, 계측 라이브러리가 커넥션 메타데이터를 읽으면서 readOnly 지정 전에 실제 커넥션을 가져오는 원인 확인</li>
+                <li>메타데이터 추출기 교체와 회귀 테스트 추가
+                  <ul><li>쓰고 바로 읽는 경로(토큰·권한, 결제 직후 재조회)는 쓰기 DB로 고정</li></ul>
+                </li>
+              </ul></dd>
+              <dt>성과</dt>
+              <dd><ul class="bullets">
+                <li class="lead">개발 환경 검증에서 커넥션의 98.7%가 읽기 DB 사용 (1,759 대 23)</li>
+              </ul></dd>
+            </dl>
+            <p class="note">개발 환경 검증 수치이며 운영 배포 후 재측정 기록은 없음</p>
+          </div>
+          <div class="case">
+            <h5>재고 변경 이벤트의 전체 재조회 구조 개선</h5>
+            <p class="case-meta"><span class="case-period">2026. 12</span> · 단독 분석/개발</p>
+            <i class="case-tech">Kotlin, Spring Boot, BFF, WebSocket</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>읽기 DB 커넥션 풀 포화 원인을 분석하고, 오토스케일 대신 구조를 고치는 쪽으로 방향 전환</p></dd>
+              <dt>문제 해결</dt>
+              <dd><ul class="bullets">
+                <li>오토스케일 도입을 검토하다 CPU·요청률 지표가 커넥션 풀 포화를 대변하지 못한다는 것을 지표로 확인</li>
+                <li>재고 이벤트마다 모든 시청자가 상품 목록을 다시 조회해, 부하가 시청자 수에 비례하는 구조 확인</li>
+                <li>BFF에서 방송 단위로 진행 중인 요청 공유, 재고는 이벤트 내용만으로 갱신, 방송별 500ms 병합 발행</li>
+              </ul></dd>
+              <dt>성과</dt>
+              <dd><ul class="bullets">
+                <li>개발 환경 QA에서 상품 3개 일괄 변경 시 3프레임·재조회 3회 → 1프레임·1회, 재고만 바뀌면 재조회 0회</li>
+              </ul></dd>
+            </dl>
+            <p class="note">개발 환경 검증까지 진행했고 운영 반영 전</p>
+          </div>
+          <div class="case">
+            <h5>셀러 화면 대화 목록·방송 목록 조회 성능 개선</h5>
+            <p class="case-meta"><span class="case-period">2026. 09</span> · 오픈 전 발견해 수정 (기능 최초 작성자는 다른 팀원)</p>
+            <i class="case-tech">Kotlin, JPA/Hibernate, MySQL</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>오픈 전 데이터가 많은 계정에서 셀러 화면 목록이 열리지 않던 문제 수정</p></dd>
+              <dt>문제 해결</dt>
+              <dd><ul class="bullets">
+                <li>쓰기 트랜잭션 안에서 대화마다 COUNT를 실행해 매번 Hibernate auto-flush가 도는 O(N²) 구조 확인
+                  <ul><li>미읽음 수 GROUP BY 1회 집계, 읽기 전용 트랜잭션 복원, keyset 커서 페이징 적용</li></ul>
+                </li>
+                <li>방송마다 실행되던 상관 서브쿼리를 셀러 단위 비상관 <code>IN</code> 서브쿼리로 변경</li>
+              </ul></dd>
+              <dt>성과</dt>
+              <dd><ul class="bullets">
+                <li class="lead">대화 5,530건 계정의 대화 목록: 서버 처리 125초 → 화면 응답 0.5초 (20건 페이징)</li>
+                <li>방송 574건 계정의 방송 관리 목록: 20초 초과(504) → 11ms</li>
+              </ul></dd>
+            </dl>
+            <p class="note">개발 환경 데이터 기준이며, 125초는 서버 로그, 0.5초는 브라우저에서 측정</p>
+          </div>
+          <div class="case">
+            <h5>CI 빌드 전용 노드 분리로 빌드 장애 재발 방지</h5>
+            <p class="case-meta"><span class="case-period">2026. 11</span> · 단독 설계/적용</p>
+            <i class="case-tech">Jenkins, Karpenter, Spot 인스턴스, Gradle</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>관리 노드에서 백엔드 빌드 3개와 모니터링이 메모리를 모두 써 노드가 다음 날까지 응답하지 않은 문제의 재발 방지</p></dd>
+              <dt>문제 해결</dt>
+              <dd><ul class="bullets">
+                <li>평소 0대로 있다가 빌드 때만 뜨는 빌드 전용 spot 노드 그룹 구성</li>
+                <li>S3 기반 Gradle 읽기 전용 의존성 캐시, 빌드 에이전트 유실 시 재시도 추가</li>
+              </ul></dd>
+              <dt>성과</dt>
+              <dd><ul class="bullets">
+                <li>세 번째 빌드가 2~8분 기다리던 상황에서 3개 동시 실행 가능</li>
+                <li>노드 0대 상태에서 노드 준비 59초, 빌드 pod 실행까지 73초</li>
+              </ul></dd>
+            </dl>
+            <p class="note">빌드 시간 단축이 목적이 아니며, 전체 빌드 시간은 줄지 않음</p>
+          </div>
+          <div class="case">
+            <h5>JVM 메모리·연결 안정성 개선 외</h5>
+            <p class="case-meta"><span class="case-period">2026. 03 ~ 12</span></p>
+            <i class="case-tech">JFR, Java, Tomcat, OpenTelemetry</i>
+            <dl class="pd">
+              <dt>주요 업무</dt>
+              <dd><ul class="bullets">
+                <li>ID 인코딩 호출당 메모리 할당 590KB → 747B
+                  <ul><li>JFR로 BFF 할당의 56%가 몰린 지점을 찾고, 금칙어 560개마다 정규식을 다시 컴파일하던 라이브러리를 자체 코덱으로 교체 (출력 동일성 테스트 추가)</li></ul>
+                </li>
+                <li>keep-alive 시간 불일치로 닫힌 소켓을 재사용하던 연결 오류 수정
+                  <ul><li>개발 환경 7일 237건 → 배포 후 관찰 구간(35분, 표본 작음) 0건</li></ul>
+                </li>
+                <li>JDK 25 Compact Object Headers를 서비스 8개에 적용 (로컬 측정 힙 사용량 ZGC -17%, G1 -25%)</li>
+                <li>OpenTelemetry trace, 엔드포인트별 p95/p99 대시보드와 7일 기준선 알림 구성</li>
+                <li>무통장 입금 자동 확인(입금 내역 수집, 매칭, 자동 확정, 긴급 차단 스위치) 구현 주도</li>
+              </ul></dd>
+            </dl>
+          </div>
+          <div class="case">
+            <h5>명세 중심 개발과 AI 코딩 에이전트 병행</h5>
+            <p class="case-meta"><span class="case-period">2026. 03 ~</span> · 문제 제기, 방향, 검증 기준, 머지 판단은 직접 하고 코드 조회·구현은 에이전트와 병행</p>
+            <i class="case-tech">AI 코딩 에이전트, MCP, 명세 문서</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>AI 코딩 에이전트와 함께 개발하면서 백엔드에 한정하지 않고 BFF·웹·문서까지 한 흐름으로 변경</p></dd>
+              <dt>주요 업무</dt>
+              <dd><ul class="bullets">
+                <li>명세 문서 14개 단독·주 작성 (채팅 실시간 통신 계약 문서 701줄 포함)</li>
+                <li>채팅 기록 재설계처럼 서버·BFF·웹 2종·API 계약 문서를 한 번에 바꾸는 변경 진행</li>
+                <li>Go 기반 MySQL MCP 서버 개발 (풀스캔 차단, 데이터 변경 승인 가드)</li>
+              </ul></dd>
+            </dl>
+          </div>
+        </div>
       </div>
     </div>
 
-    <h3 class="proj-group">그립컴퍼니 · Grip 라이브커머스</h3>
-
-    <div class="project row">
+    <div class="project project--multi row">
       <p class="period split-left">2025. 08 ~ 2026. 08</p>
       <div>
-        <h4>전시 서버 신규 구축과 캐시 계층 설계</h4>
-        <i class="position-title">Java, Spring Boot, Redis, Lettuce</i>
-        <dl class="pd">
-          <dt>개요</dt><dd><p>앱 홈 화면 전시 API를 기존 서버에서 떼어 낸 신규 전시 서버 구축</p></dd>
-          <dt>역할</dt><dd><p>초기 구축 주도 (2025.10까지 커밋 48건 중 39건), 이후 주요 개발자 3명 중 1명, 캐시 계층 전담</p></dd>
-          <dt>문제 해결</dt>
-          <dd><ul class="bullets">
-            <li>저장소, 배포, 라우팅 구성</li>
-            <li>라이브 시작 알림처럼 요청이 한꺼번에 몰리는 순간 캐시가 비어 있으면, 같은 데이터를 동시에 DB에서 조회하는 캐시 스탬피드 발생</li>
-            <li>Redis와 Lettuce 클라이언트 캐시를 묶은 2단 캐시 프레임워크를 설계하고, 캐시를 채우는 요청 하나만 DB를 조회하도록 Redis 분산 락을 프레임워크에 포함</li>
-            <li>Java 25 전환, NullAway/JSpecify 도입으로 잠재 NPE 5건 수정, 캐시 지표 복구</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd><ul class="bullets">
-            <li>알림 직후처럼 캐시가 빈 상태에서 요청이 몰려도 DB 조회가 중복되지 않도록 캐시 스탬피드 해소</li>
-          </ul></dd>
-          <dt>팀 성과</dt>
-          <dd><ul class="bullets">
-            <li>기존 서버의 홈 API 12개 엔드포인트 중 9개를 전시 서버로 이관 (팀)</li>
-          </ul></dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="project row">
-      <p class="period split-left">2025. 12 ~ 2026. 08</p>
-      <div>
-        <h4>운영 개선: 오토스케일 진단, 로그 파이프라인 전환, 설정 보안</h4>
-        <i class="position-title">Kubernetes HPA, Fluentd, OpenSearch, K8s Secret</i>
-        <dl class="pd">
-          <dt>주요 업무</dt>
-          <dd><ul class="bullets">
-            <li>오토스케일 진단: 30일 스케일업 18건 중 13건(72%)이 배포 직후 JVM 워밍업 CPU에 반응한 오탐임을 확인하고 권고안 5개 작성 (진단까지 진행, 적용은 하지 않음)</li>
-            <li>앱 로그 파이프라인을 Fluentd 경유 OpenSearch로 전환 (공동)
-              <ul><li>개발 환경에서 일별 인덱스 22개(약 911만 건)를 월별 1개로 무손실 재색인, 샤드 64개 → 6개</li></ul>
-            </li>
-            <li>설정 파일의 평문 secret을 환경변수와 K8s Secret으로 외부화 (서비스 8개), 암복호화 모듈 분리</li>
-            <li>1:1 문의 V2 서버 주 담당, 이벤트 페이지 에디터 V2 백엔드 단독 개발</li>
-          </ul></dd>
-        </dl>
+        <h4>Grip 라이브커머스 전시 서버 구축과 운영 개선</h4>
+        <i class="position-title">Java, Spring Boot, Redis, Kubernetes, Fluentd, OpenSearch</i>
+        <div class="cases">
+          <div class="case">
+            <h5>전시 서버 신규 구축과 캐시 계층 설계</h5>
+            <p class="case-meta"><span class="case-period">2025. 08 ~ 2026. 08</span> · 초기 구축 주도 (2025.10까지 커밋 48건 중 39건), 이후 주요 개발자 3명 중 1명, 캐시 계층 전담</p>
+            <i class="case-tech">Java, Spring Boot, Redis, Lettuce</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>앱 홈 화면 전시 API를 기존 서버에서 떼어 낸 신규 전시 서버 구축</p></dd>
+              <dt>문제 해결</dt>
+              <dd><ul class="bullets">
+                <li>저장소, 배포, 라우팅 구성</li>
+                <li>라이브 시작 알림처럼 요청이 한꺼번에 몰리는 순간 캐시가 비어 있으면, 같은 데이터를 동시에 DB에서 조회하는 캐시 스탬피드 발생</li>
+                <li>Redis와 Lettuce 클라이언트 캐시를 묶은 2단 캐시 프레임워크를 설계하고, 캐시를 채우는 요청 하나만 DB를 조회하도록 Redis 분산 락을 프레임워크에 포함</li>
+                <li>Java 25 전환, NullAway/JSpecify 도입으로 잠재 NPE 5건 수정, 캐시 지표 복구</li>
+              </ul></dd>
+              <dt>성과</dt>
+              <dd><ul class="bullets">
+                <li>알림 직후처럼 캐시가 빈 상태에서 요청이 몰려도 DB 조회가 중복되지 않도록 캐시 스탬피드 해소</li>
+              </ul></dd>
+              <dt>팀 성과</dt>
+              <dd><ul class="bullets">
+                <li>기존 서버의 홈 API 12개 엔드포인트 중 9개를 전시 서버로 이관 (팀)</li>
+              </ul></dd>
+            </dl>
+          </div>
+          <div class="case">
+            <h5>운영 개선: 오토스케일 진단, 로그 파이프라인 전환, 설정 보안</h5>
+            <p class="case-meta"><span class="case-period">2025. 12 ~ 2026. 08</span></p>
+            <i class="case-tech">Kubernetes HPA, Fluentd, OpenSearch, K8s Secret</i>
+            <dl class="pd">
+              <dt>주요 업무</dt>
+              <dd><ul class="bullets">
+                <li>오토스케일 진단: 30일 스케일업 18건 중 13건(72%)이 배포 직후 JVM 워밍업 CPU에 반응한 오탐임을 확인하고 권고안 5개 작성 (진단까지 진행, 적용은 하지 않음)</li>
+                <li>앱 로그 파이프라인을 Fluentd 경유 OpenSearch로 전환 (공동)
+                  <ul><li>개발 환경에서 일별 인덱스 22개(약 911만 건)를 월별 1개로 무손실 재색인, 샤드 64개 → 6개</li></ul>
+                </li>
+                <li>설정 파일의 평문 secret을 환경변수와 K8s Secret으로 외부화 (서비스 8개), 암복호화 모듈 분리</li>
+                <li>1:1 문의 V2 서버 주 담당, 이벤트 페이지 에디터 V2 백엔드 단독 개발</li>
+              </ul></dd>
+            </dl>
+          </div>
+        </div>
       </div>
     </div>
 
