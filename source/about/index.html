@@ -85,14 +85,6 @@ section { margin-top: 96px; }
 .contacts span { display: inline-flex; align-items: center; gap: 6px; }
 .contacts svg { width: 14px; height: 14px; fill: currentColor; color: var(--muted); }
 
-.stats {
-  margin-top: 36px; padding: 28px 16px; border-radius: 12px; background: var(--band);
-  display: grid; grid-template-columns: repeat(2, 1fr); text-align: center;
-}
-.stat-value { font-family: var(--heading); font-size: 22.4px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.stat-value small { font-size: 0.7em; color: var(--muted); margin: 0 3px; }
-.stat-label { margin-top: 6px; font-size: 14px; color: var(--body); }
-
 /* 섹션 제목 */
 .section-heading {
   margin: 0 0 32px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
@@ -188,7 +180,6 @@ section > .proj-group:first-of-type { margin-top: 0; }
   .avatar { width: 112px; height: 112px; font-size: 34px; }
   .name { font-size: 27px; }
   .tagline { font-size: 16px; }
-  .stats { grid-template-columns: 1fr; gap: 20px; padding: 24px 16px; }
   .row { grid-template-columns: 1fr; gap: 4px; }
   .identity { flex-direction: column; text-align: center; gap: 20px; }
   .contacts { justify-content: center; }
@@ -221,9 +212,6 @@ section > .proj-group:first-of-type { margin-top: 0; }
   .name { font-size: 17pt; margin: 0 0 1pt; }
   .tagline { font-size: 10pt; margin: 0 0 2pt; }
   .contacts { justify-content: flex-start; font-size: 8.4pt; }
-  .stats { margin-top: 9pt; padding: 7pt 6pt; border-radius: 6pt; }
-  .stat-value { font-size: 13pt; }
-  .stat-label { font-size: 7.8pt; margin-top: 0; }
   .section-heading { font-size: 8.6pt; margin-bottom: 7pt; padding-bottom: 3pt; border-bottom-width: 0.6pt; }
   .section-heading .total { font-size: 8pt; }
   .intro p { margin: 0 0 4pt; }
@@ -292,16 +280,6 @@ section > .proj-group:first-of-type { margin-top: 0; }
     </div>
     </div>
 
-    <div class="stats">
-      <div>
-        <div class="stat-value">CPU 예약 -35%</div>
-        <div class="stat-label">실사용 기반 재산정으로 서버 축소 (단독)</div>
-      </div>
-      <div>
-        <div class="stat-value">125초 <small>→</small> 0.5초</div>
-        <div class="stat-label">셀러 대화 목록 (개발 환경)</div>
-      </div>
-    </div>
   </header>
 
   <section class="intro">
