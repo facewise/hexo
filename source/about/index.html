@@ -483,8 +483,25 @@ h1, h2, h3, h4, h5, .position-title, .case-tech { text-wrap: balance; }
               </ul></dd>
               <dt>성과</dt>
               <dd><ul class="bullets">
-                <li class="lead">CPU 예약 35% 축소로 운영 서버 수 감소</li>
+                <li class="lead">CPU 예약 35% 축소, ARM 전환으로 운영 노드 비용 56% 절감 (온디맨드 단가 기준)</li>
                 <li>11개 앱 순차 적용 중 컨테이너 재시작 0건</li>
+              </ul></dd>
+            </dl>
+          </div>
+          <div class="case">
+            <h5>방송 송출 서버를 방송 시간에만 켜지는 구조로 바꿔 검증 비용 절감</h5>
+            <p class="case-meta"><span class="case-period">2026. 11 ~ 12</span> · 단독 설계/적용</p>
+            <i class="case-tech">LiveKit, Karpenter, KEDA, Spot, Prometheus</i>
+            <dl class="pd">
+              <dt>개요</dt><dd><p>매니지드 송출 서비스의 사용 한도로 방송 검증이 멈추던 문제를 계기로 개발 단계 송출 서버를 직접 운영</p></dd>
+              <dt>문제 해결</dt>
+              <dd><ul class="bullets">
+                <li>Spot 노드와 KEDA로 방송 예약 10분 전에 켜고 방송이 끝나면 내리는 0대 ↔ 1대 자동 조정, 방송 중 노드 교체 차단</li>
+                <li>실측 CPU 피크(8코어 중 1.48코어)를 근거로 노드 크기를 절반으로 축소</li>
+              </ul></dd>
+              <dt>성과</dt>
+              <dd><ul class="bullets">
+                <li class="lead">매니지드 플랜 대비 월 비용 약 70% 절감, 사용 한도 없이 방송 검증 가능</li>
               </ul></dd>
             </dl>
           </div>
