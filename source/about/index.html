@@ -308,6 +308,7 @@ h1, h2, h3, h4, h5, .position-title { text-wrap: balance; }
   a { color: var(--ink); }
   .footer, .fab { display: none; }
 }
+@media print { .project-section { break-before: page; } }
 </style>
 </head>
 <body>
@@ -318,7 +319,7 @@ h1, h2, h3, h4, h5, .position-title { text-wrap: balance; }
     <img class="avatar" src="profile.jpg" width="148" height="148" alt="김용현 프로필 사진">
     <div class="identity-text">
     <h1 class="name">김용현</h1>
-    <p class="tagline">Software / Product Engineer, 백엔드</p>
+    <p class="tagline">Software / Product Engineer</p>
     <div class="contacts">
       <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13a.5.5 0 01.5.5v9a.5.5 0 01-.5.5h-13a.5.5 0 01-.5-.5v-9a.5.5 0 01.5-.5zm.5 1.2v7.8h12V4.2L8.3 8.6a.5.5 0 01-.6 0L2 4.2zM13.1 4H2.9L8 7.6 13.1 4z"/></svg><a href="mailto:dydgus.k@gmail.com">dydgus.k@gmail.com</a></span>
       <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 1.2a1 1 0 011.4.1l1.8 2.3a1 1 0 01-.1 1.3L5.6 6a8.6 8.6 0 004.4 4.4l1.1-1.1a1 1 0 011.3-.1l2.3 1.8a1 1 0 01.1 1.4l-1 1.1c-.7.7-1.8 1-2.8.6A14.4 14.4 0 011.9 5c-.4-1-.1-2.1.6-2.8l1.1-1z"/></svg><a href="tel:+821075079463">010-7507-9463</a></span>
@@ -334,7 +335,7 @@ h1, h2, h3, h4, h5, .position-title { text-wrap: balance; }
     <div class="intro-row">
     <h2 class="section-heading">INTRODUCE</h2>
     <div>
-    <p>안녕하세요. 5년 차 개발자 김용현입니다. 백엔드 개발자로 시작했고, 요즘은 AI와 함께 일하면서 고객과 비즈니스의 페인포인트를 정의하고 해결까지 책임지는 프로덕트 엔지니어로 일을 넓혀 가고 있습니다. 지금은 그립컴퍼니에서 미국과 베트남에서 운영되는 글로벌 기업용 라이브커머스 플랫폼의 백엔드를 중심으로 BFF, 웹 개발과 인프라 등 DevOps까지 맡고 있습니다. 개발자 3~4명이 <strong>6개월 만에 운영 오픈</strong>한 플랫폼입니다. 그 전에는 금융 계열 회사에서 프레임워크와 플랫폼을 설계하고 개발하는 프로젝트를 여러 건 맡았습니다.</p>
+    <p>안녕하세요. 5년 차 개발자 김용현입니다. 백엔드 개발자로 시작했고, 요즘은 AI와 함께 일하면서 고객과 비즈니스의 페인포인트를 정의하고 해결까지 책임지는 프로덕트 엔지니어로 일을 넓혀 가고 있습니다. 지금은 그립컴퍼니에서 미국과 베트남에서 운영되는 글로벌 기업용 라이브커머스 플랫폼의 백엔드와 웹을 함께 개발하고, 인프라 등 DevOps까지 맡고 있습니다. 개발자 3~4명이 <strong>6개월 만에 운영 오픈</strong>한 플랫폼입니다. 그 전에는 금융 계열 회사에서 프레임워크와 플랫폼을 설계하고 개발하는 프로젝트를 여러 건 맡았습니다.</p>
     <p>오픈 후에는 <strong>API 게이트웨이를 Kotlin에서 Rust로 전환</strong>해 CPU와 메모리 사용량을 크게 줄이고 응답 지연도 낮췄으며, Graviton 전환 등으로 <strong>운영 서버 수와 비용을 줄였습니다</strong>.</p>
     <p>AI와 함께 빠르게 개발할수록 운영 상태를 바로 볼 수 있어야 한다고 생각해 <strong>Observability를 중요하게 봅니다</strong>. 스택 선정부터 로그와 trace 연계, 대시보드, 알림까지 동료와 둘이 직접 설계하고 구축했고, 이를 토대로 장애와 성능 저하를 감지하고 대응합니다.</p>
     <p>Spring을 쓰기만 하지 않고, 쓰다가 막히는 부분은 직접 고칩니다. Spring Boot 4.0을 포함해 <strong>여러 오픈소스에 기여했습니다</strong>. <a href="#open-source">기여 내역 보기</a></p>
@@ -372,15 +373,16 @@ h1, h2, h3, h4, h5, .position-title { text-wrap: balance; }
       <div class="row position">
         <span class="sub-period split-left">2026. 03 ~</span>
         <div>
-          <i class="position-title">글로벌 기업용 라이브커머스 플랫폼 (신규 구축, 미국과 베트남에서 운영) / 백엔드 (인증, 게이트웨이, 배포 인프라)</i>
+          <i class="position-title">글로벌 기업용 라이브커머스 플랫폼 (신규 구축, 미국과 베트남에서 운영) / 백엔드, 웹, 인프라 개발</i>
           <ul class="bullets">
             <li>첫 커밋부터 <strong>6개월 만에 운영 오픈</strong></li>
+            <li>관리자, 판매자, 시청자 <strong>웹 3종을 백엔드와 함께 개발</strong> (로그인, 판매자 설정, 방송 콘솔, 스토어, 방송 오버레이 등)</li>
             <li>멀티 테넌트 인증, 권한 모듈과 게이트웨이 설계/개발 (인증 모듈 커밋 162건 중 134건)</li>
             <li>운영 <strong>API 게이트웨이를 Kotlin에서 Rust로 전환</strong>해 최대 메모리 98%, 최대 CPU 84% 절감, 게이트웨이 처리 시간 62% 단축</li>
             <li>운영 지표로 CPU 예약을 35% 재산정해 <strong>운영 서버 수와 비용 절감</strong>, ARM(Graviton) 전환</li>
             <li>스택 선정, 로그와 trace 연계, 대시보드, 알림 등 <strong>Observability 설계/구축</strong>, 이를 토대로 방송 중 채팅 연결 끊김 등 장애와 성능 저하 대응</li>
           </ul>
-          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Spring Boot</span><span class="tag">Java</span><span class="tag">Rust</span><span class="tag">MySQL(Aurora)</span><span class="tag">Redis</span><span class="tag">EKS</span><span class="tag">ArgoCD</span><span class="tag">Terraform</span></div>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Spring Boot</span><span class="tag">Java</span><span class="tag">Rust</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">MySQL(Aurora)</span><span class="tag">Redis</span><span class="tag">EKS</span><span class="tag">ArgoCD</span><span class="tag">Terraform</span></div>
         </div>
       </div>
 
@@ -442,7 +444,7 @@ h1, h2, h3, h4, h5, .position-title { text-wrap: balance; }
   <section>
     <h2 class="section-heading">SKILLS</h2>
     <dl class="skills">
-      <dt>언어, 프레임워크</dt><dd>Kotlin, Java, Spring Boot, Spring Cloud, Spring Batch, JPA/Hibernate, Go</dd>
+      <dt>언어, 프레임워크</dt><dd>Kotlin, Java, Spring Boot, Spring Cloud, Spring Batch, JPA/Hibernate, TypeScript, Next.js, React, Go</dd>
       <dt>데이터, 메시징</dt><dd>MySQL(Aurora), Redis, Kafka, ElasticSearch/OpenSearch</dd>
       <dt>인프라, 배포</dt><dd>AWS EKS, Karpenter, Terraform, ArgoCD, Jenkins, Helm, Docker</dd>
       <dt>Observability</dt><dd>OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Micrometer, JFR, ELK, Fluentd</dd>
@@ -451,7 +453,7 @@ h1, h2, h3, h4, h5, .position-title { text-wrap: balance; }
     </dl>
   </section>
 
-  <section>
+  <section class="project-section">
     <h2 class="section-heading">PROJECT</h2>
 
     <h3 class="proj-group">그립컴퍼니</h3>
@@ -460,10 +462,10 @@ h1, h2, h3, h4, h5, .position-title { text-wrap: balance; }
       <p class="period split-left">2026. 03 ~</p>
       <div>
         <h4>글로벌 기업용 라이브커머스 플랫폼 신규 구축과 운영</h4>
-        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Rust</span><span class="tag">Spring Boot</span><span class="tag">JPA/Hibernate</span><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">WebSocket</span><span class="tag">AWS EKS</span><span class="tag">Karpenter</span><span class="tag">Terraform</span><span class="tag">ArgoCD</span></div>
+        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Rust</span><span class="tag">Spring Boot</span><span class="tag">JPA/Hibernate</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">WebSocket</span><span class="tag">AWS EKS</span><span class="tag">Karpenter</span><span class="tag">Terraform</span><span class="tag">ArgoCD</span></div>
         <dl class="pd">
           <dt>개요</dt><dd><p>미국과 베트남에서 운영되는 기업용 라이브커머스 플랫폼을 개발자 3~4명이 첫 커밋부터 6개월 만에 운영 오픈</p></dd>
-          <dt>역할</dt><dd><p>백엔드 개발과 인프라 등 DevOps (인증, 게이트웨이, 배포 인프라, Observability 중심)</p></dd>
+          <dt>역할</dt><dd><p>백엔드와 웹(관리자, 판매자, 시청자) 개발, 인프라 등 DevOps (배포 인프라, Observability)</p></dd>
         </dl>
         <div class="cases">
           <div class="case">
