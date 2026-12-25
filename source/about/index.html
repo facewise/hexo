@@ -74,7 +74,7 @@ section { margin-top: 96px; }
 .identity { display: flex; align-items: center; gap: 28px; }
 .identity-text { min-width: 0; }
 .avatar {
-  width: 148px; height: 148px; margin: 0; flex: none; border-radius: 50%;
+  width: 148px; height: 148px; margin: 0; flex: none; border-radius: 50%; object-fit: cover;
   border: 2px solid var(--accent); box-shadow: 0 0 0 8px var(--accent-soft);
   display: flex; align-items: center; justify-content: center;
   background: var(--surface); color: var(--accent);
@@ -289,7 +289,7 @@ h1, h2, h3, h4, h5, .position-title, .case-tech { text-wrap: balance; }
 
   <header class="profile">
     <div class="identity">
-    <div class="avatar" aria-hidden="true">김</div>
+    <img class="avatar" src="profile.jpg" width="148" height="148" alt="김용현 프로필 사진">
     <div class="identity-text">
     <h1 class="name">김용현</h1>
     <p class="tagline">Software / Product Engineer · 백엔드</p>
