@@ -153,15 +153,30 @@ section > .proj-group:first-of-type { margin-top: 0; }
 .case h5 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; }
 .case-meta { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
 .case-period { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.case > summary { list-style: none; cursor: pointer; position: relative; padding-right: 28px; }
-.case > summary::-webkit-details-marker { display: none; }
-.case > summary::after {
-  content: "▾"; position: absolute; right: 0; top: 0; font-size: 15px; line-height: 1.6; color: var(--muted); transition: transform .2s;
+@media screen {
+  details.case { padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); transition: border-color .15s; }
+  details.case + details.case { margin-top: 10px; }
+  details.case:hover, details.case[open] { border-color: var(--accent); }
+  details.case > summary { list-style: none; cursor: pointer; position: relative; padding: 14px 100px 14px 16px; border-radius: 9px; user-select: none; }
+  details.case > summary::-webkit-details-marker { display: none; }
+  details.case > summary:hover { background: var(--accent-soft); }
+  details.case > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  details.case > summary::after {
+    content: "펼치기"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    padding: 4px 28px 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    font-size: 12.5px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+  }
+  details.case > summary::before {
+    content: ""; position: absolute; z-index: 1; right: 27px; top: 50%; width: 7px; height: 7px;
+    border: solid var(--accent); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg);
+  }
+  details.case[open] > summary { border-bottom: 1px solid var(--line); border-radius: 9px 9px 0 0; }
+  details.case[open] > summary::after { content: "접기"; }
+  details.case[open] > summary::before { transform: translateY(-25%) rotate(225deg); }
+  details.case > summary:hover::after { background: var(--accent); color: var(--surface); }
+  details.case > summary:hover::before { border-color: var(--surface); }
+  details.case > .pd { margin: 0; padding: 14px 16px 16px; }
 }
-.case[open] > summary::after { transform: rotate(180deg); }
-.case > summary:hover h5 { color: var(--accent); }
-.case > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.case[open] > summary { margin-bottom: 2px; }
 
 /* 줄바꿈: 낱말을 끊지 않고, 마지막 줄에 한 낱말만 남지 않게 */
 p, li, dd { text-wrap: pretty; }
@@ -261,8 +276,8 @@ h1, h2, h3, h4, h5, .position-title { text-wrap: balance; }
   .case + .case { margin-top: 5pt; }
   .case h5 { font-size: 8.8pt; break-after: avoid; }
   .case-meta { font-size: 7.6pt; margin: 0; }
-  .case > summary { padding-right: 0; }
-  .case > summary::after { display: none; }
+  .case > summary { list-style: none; }
+  .case > summary::-webkit-details-marker { display: none; }
   .case::details-content { content-visibility: visible; display: contents; }
   .project > div > h4, .project > div > .tags { break-after: avoid; }
   .project + .project { margin-top: 7pt; padding-top: 7pt; }
