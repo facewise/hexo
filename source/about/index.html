@@ -511,8 +511,8 @@ h1, h2, h3, h4, h5, .position-title { text-wrap: balance; }
               </ul></dd>
               <dt>문제 해결</dt>
               <dd><ul class="bullets">
-                <li>쓰지 않는 CPU 예약 때문에 서버가 더 떠 있던 문제를 최대 트래픽을 포함한 7일치 지표로 재산정, 피크 여유를 남긴 -35%를 4단계로 적용</li>
-                <li>Graviton 전환 중 netty 네이티브 라이브러리 누락, 빌드 메모리 초과, 웹 빌드 지연을 해결하고 기동 시간이 x86과 같은 Graviton3로 한정</li>
+                <li>7일치 운영 지표로 앱별 CPU 예약을 다시 산정하고 4단계로 나눠 적용</li>
+                <li>ARM 전환 중 생긴 라이브러리 호환과 빌드 문제 해결</li>
               </ul></dd>
             </dl>
           </div>
